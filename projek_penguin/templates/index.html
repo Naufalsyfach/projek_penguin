@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediksi Penguin 🐧</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🐧 Prediksi Spesies Penguin</h1>
+
+        <form action="/predict" method="post">
+            <input type="text" name="bill_length_mm" placeholder="Bill Length (mm)" required>
+            <input type="text" name="bill_depth_mm" placeholder="Bill Depth (mm)" required>
+            <input type="text" name="flipper_length_mm" placeholder="Flipper Length (mm)" required>
+            <input type="text" name="body_mass_g" placeholder="Body Mass (g)" required>
+
+            <br><br>
+            <button type="submit">Prediksi</button>
+        </form>
+
+        {% if hasil %}
+            <div class="result">
+                Hasil Prediksi: {{ hasil }}
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
